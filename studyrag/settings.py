@@ -27,7 +27,11 @@ SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-v545_9mfxl78(02o7=#ofe4$=+
 DEBUG = os.getenv('DEBUG', 'True').lower() in ('true', '1', 'yes')
 
 hosts = os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost')
-ALLOWED_HOSTS = [h.strip() for h in hosts.split(',') if h.strip()]
+ALLOWED_HOSTS = [h.strip(" '\"") for h in hosts.split(',') if h.strip(" '\"")]
+if DEBUG:
+    for local_host in ['127.0.0.1', 'localhost', 'testserver']:
+        if local_host not in ALLOWED_HOSTS:
+            ALLOWED_HOSTS.append(local_host)
 
 # Application definition
 INSTALLED_APPS = [
